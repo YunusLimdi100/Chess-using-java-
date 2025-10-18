@@ -1,12 +1,16 @@
 package piece;
 
 import main.Gamepanel;
+import main.Type;
 
 public class knight extends Piece {
 
     public knight(int colour,int col,int row)
     {
         super(colour,col,row);
+
+        type = Type.KNIGHT;
+
         if(colour== Gamepanel.WHITE)
         {
             image=getImage("/piece/white_knight");

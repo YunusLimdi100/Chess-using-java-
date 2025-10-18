@@ -6,15 +6,18 @@ import java.io.IOException;
 
 import main.Board;
 import main.Gamepanel;
+import main.Type;
 
 import javax.imageio.ImageIO;
 
 public class Piece {
+    public Type type;
     public BufferedImage image;
     public int x , y;
     public int col, row, precol,prerow;
     public int colour;
     public Piece hittingP;
+    public boolean moved,twoStepped;
     public Piece(int colour, int col, int row)
     {
      this.colour = colour;
@@ -73,10 +76,18 @@ public class Piece {
         }
         public void updatePositio()
         {
+         if(type == Type.PAWN)
+         {
+             if(Math.abs(row-prerow)==2)
+             {
+                 twoStepped=true;
+             }
+         }
          x=getX(col);
          y=getY(row);
          precol=getCol(x);
          prerow=getRow(y);
+         moved=true;
         }
 
         public void resetPosition()

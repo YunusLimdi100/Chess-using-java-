@@ -1,12 +1,16 @@
 package piece;
 
 import main.Gamepanel;
+import main.Type;
 
 public class rook extends Piece {
 
     public rook(int colour,int col,int row)
     {
         super(colour,col,row);
+
+        type = Type.ROOK;
+
         if(colour== Gamepanel.WHITE)
         {
             image=getImage("/piece/white_rook");
